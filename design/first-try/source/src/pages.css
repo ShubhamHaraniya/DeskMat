@@ -1,0 +1,57 @@
+/* The concepts page and the prototype shell (not part of the app's own look). */
+:root { --pg: #f3f4f6; --pg-ink: #15171c; --pg-muted: #5f6672; --pg-line: #e1e4e9; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--pg); color: var(--pg-ink); font: 15px/1.55 'Figtree Variable', 'Segoe UI Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.device { position: absolute; left: 50%; transform-origin: top center; }
+.device-phone { padding: 14px; border-radius: 46px; background: linear-gradient(145deg, #2b2d31, #0d0e10); box-shadow: 0 0 0 1.5px #3b3e44, 0 30px 60px -28px rgba(10,12,20,.55); }
+.device-phone > .dm { border-radius: 33px; }
+.device-win { border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px rgba(10,12,20,.14), 0 30px 70px -30px rgba(10,12,20,.5); }
+.device-win > .dm { border-radius: 12px; }
+.fbox { position: relative; width: 100%; }
+
+/* concepts page */
+.top { max-width: 1240px; margin: 0 auto; padding: 56px 28px 18px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+.top h1 { font-size: clamp(30px, 4vw, 46px); line-height: 1.05; letter-spacing: -.03em; margin: 0; font-weight: 750; }
+.top p { margin: 12px 0 0; color: var(--pg-muted); max-width: 62ch; }
+.jump { display: flex; gap: 6px; flex-wrap: wrap; }
+.jump a { text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--pg-line); font-weight: 600; font-size: 13.5px; display: flex; gap: 8px; align-items: center; }
+.jump a i { width: 10px; height: 10px; border-radius: 50%; }
+.concept { max-width: 1240px; margin: 0 auto; padding: 40px 28px; display: grid; grid-template-columns: 300px 1fr; gap: 40px; border-top: 1px solid var(--pg-line); }
+.concept:first-of-type { border-top: 0; }
+.about h2 { font-size: 30px; letter-spacing: -.025em; margin: 0 0 4px; line-height: 1.1; }
+.about .tag { color: var(--pg-muted); margin: 0 0 18px; }
+.about h3 { font-size: 13.5px; margin: 20px 0 6px; }
+.about ul { margin: 0; padding-left: 18px; color: #343a44; } .about li { margin: 3px 0; }
+.sw { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.sw span { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: var(--pg-muted); }
+.sw span i { width: 44px; height: 30px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.type { font-size: 22px; margin-top: 6px; letter-spacing: -.01em; }
+.try { display: inline-flex; margin-top: 22px; padding: 11px 18px; border-radius: 12px; background: var(--pg-ink); color: #fff; text-decoration: none; font-weight: 650; }
+.shots { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+.shots .cap { font-size: 13px; color: var(--pg-muted); margin: 0 0 10px; display: flex; gap: 8px; align-items: center; }
+.pick { max-width: 1240px; margin: 0 auto; padding: 36px 28px 70px; border-top: 1px solid var(--pg-line); color: var(--pg-muted); }
+.pick b { color: var(--pg-ink); }
+@media (max-width: 900px) {
+  .top { grid-template-columns: 1fr; padding-top: 32px; }
+  .concept { grid-template-columns: 1fr; gap: 20px; padding: 32px 18px; }
+}
+
+/* prototype shell */
+.proto { position: fixed; inset: 0; display: flex; flex-direction: column; }
+.pbar { height: 56px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--pg-line); }
+.pbar b { font-size: 15px; letter-spacing: -.01em; }
+.pbar .sub { color: var(--pg-muted); font-size: 13.5px; }
+.pseg { display: flex; padding: 3px; border-radius: 11px; background: #eceef2; }
+.pseg button { font: inherit; font-size: 13px; font-weight: 650; border: 0; background: none; padding: 6px 13px; border-radius: 8px; color: var(--pg-muted); cursor: pointer; display: flex; gap: 6px; align-items: center; }
+.pseg button.cur { background: #fff; color: var(--pg-ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.pseg svg { width: 17px; height: 17px; fill: currentColor; }
+.pbar .sp { flex: 1; }
+.pbar a { font-size: 13.5px; font-weight: 600; text-decoration: none; color: var(--pg-muted); }
+.stage { flex: 1; position: relative; min-height: 0; padding: 22px; }
+.stage .fbox { height: 100%; }
+.stage.bleed { padding: 0; }
+.stage.bleed > .dm { position: absolute; inset: 0; }
+@media (max-width: 699px) { .pbar .orient { display: none !important; } }
+@media (max-width: 640px) { .pbar .sub, .pbar a.all { display: none; } .pbar { gap: 8px; padding: 0 10px; } .pseg button { padding: 6px 9px; } }

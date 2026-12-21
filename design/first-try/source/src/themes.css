@@ -1,0 +1,182 @@
+/* =====================================================================================
+   1 FELT: the desk mat itself. Teal felt, white keycaps with real travel, one amber key.
+   ===================================================================================== */
+.dm.t-felt {
+  --font: 'Figtree Variable', 'Segoe UI Variable', system-ui, sans-serif;
+  --felt: #0c3936;
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --bg: var(--noise), radial-gradient(120% 90% at 30% 0%, #11524d, var(--felt) 60%, #0a2f2c);
+  --bg-solid: #0c3936; --deck-bg: var(--bg);
+  --ink: #eaf4f1; --muted: #8fb5af; --line: rgba(255,255,255,.12); --hover: rgba(255,255,255,.08);
+  --accent: #fbbf24; --accent-ink: #2b1c00; --focus: #fbbf24; --ok: #4ade80;
+  --seg-bg: rgba(0,0,0,.18); --seg-cur: rgba(255,255,255,.14);
+  --key-r: 13px; --gap: 11px;
+  --key-bg: linear-gradient(180deg, #fbfdfc, #e5edea);
+  --key-ink: #11403b; --key-muted: #5f827d;
+  --key-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(12,57,54,.13), 0 4px 0 #07211f, 0 12px 18px -8px rgba(0,0,0,.55);
+  --key-press: translateY(3px);
+  --key-shadow-press: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(12,57,54,.13), 0 1px 0 #07211f, 0 4px 8px -6px rgba(0,0,0,.6);
+  --track: rgba(17,64,59,.13); --slider: #0f766e; --gauge: #0f766e; --warn: #e8590c;
+  --toast-bg: #fbfdfc; --toast-ink: #11403b;
+  --title-bg: transparent; --rail-bg: transparent; --rail-ink: #eaf4f1; --rail-muted: #9cc0ba; --rail-hover: rgba(255,255,255,.07);
+  --rail-cur: rgba(255,255,255,.13); --rail-cur-ink: #fff; --content-r: 16px 0 0 0;
+  --content-bg: #eef4f2; --frame-shadow: inset 0 2px 10px rgba(0,0,0,.35);
+}
+.dm.t-felt .key.on { --key-bg: linear-gradient(180deg, #fcd560, #f5b70e); --key-ink: #3a2700; --key-muted: #6b4f0c; --track: rgba(58,39,0,.15); }
+.dm.t-felt .key.accent:not(.on)::before { content: ""; position: absolute; top: 9%; right: 9%; width: 7px; height: 7px; border-radius: 50%; background: #f5b70e; }
+.dm.t-felt .key > .i { width: min(32cqmin, 46px); height: min(32cqmin, 46px); }
+.dm.t-felt .k-now .cover { border-radius: 8px; }
+.dm.t-felt .sheet, .dm.t-felt .wmain, .dm.t-felt .panel {
+  --ink: #11403b; --muted: #5b7c77; --line: #d3e0dc; --hover: #e4eeeb; --surface: #fbfdfc; --row-bg: #eaf1ef; --row-cur: #fff8e6;
+  --seg-bg: #dfe9e6; --seg-cur: #fff; --seg-shadow: 0 1px 2px rgba(12,57,54,.15); --accent: #0f766e; --accent-ink: #fff; --track: #c9d8d4; --input-bg: #fff;
+  --card-bg: #fff; --card-shadow: 0 1px 0 #d3e0dc, 0 0 0 1px #dde8e5; --toast-bg: #11403b; --toast-ink: #fff; color: var(--ink);
+}
+.dm.t-felt .sheet { --sheet-bg: #f6faf9; }
+.dm.t-felt .wmain .deckframe { --ink: #eaf4f1; --muted: #8fb5af; }
+.dm.t-felt .ib.cur { background: #fbbf24; color: #2b1c00; }
+.dm.t-felt .dot.cur { background: #fbbf24; }
+
+/* =====================================================================================
+   2 CONSOLE: studio hardware. Anodised graphite, LED state lights, faders with real caps.
+   ===================================================================================== */
+.dm.t-console {
+  --font: 'IBM Plex Sans Condensed', 'Bahnschrift', system-ui, sans-serif;
+  --bg: repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px), linear-gradient(180deg, #2b2f34, #1c1f22);
+  --bg-solid: #1c1f22; --deck-bg: var(--bg);
+  --ink: #e6e9ec; --muted: #8c959f; --line: #3a3f45; --hover: rgba(255,255,255,.06);
+  --accent: #ffb020; --accent-ink: #1c1300; --ok: #3ddc84; --warn: #ffb020; --bad: #ff5a4f;
+  --seg-bg: #16181b; --seg-cur: #34393f; --seg-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+  --key-r: 7px; --gap: 9px;
+  --key-bg: linear-gradient(180deg, #41464d, #2f3338);
+  --key-ink: #d9dee3; --key-muted: #8c959f;
+  --key-border: 1px solid #15171a;
+  --key-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 2px 0 #0e1012, 0 6px 12px -6px rgba(0,0,0,.7);
+  --key-press: translateY(2px); --key-shadow-press: inset 0 1px 0 rgba(255,255,255,.06), 0 0 0 #0e1012;
+  --track: #121417; --slider: linear-gradient(180deg, #5b626b, #454b52); --gauge: #3ddc84;
+  --sheet-bg: #26292d; --surface: #26292d; --row-bg: #2f3338; --row-cur: #33302a; --input-bg: #1b1d20;
+  --rail-bg: #17191c; --rail-cur: #2f3338; --rail-cur-ink: #fff; --title-bg: #17191c;
+  --card-bg: #26292d; --card-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 0 0 1px #15171a; --card-r: 10px;
+  --panel-bg: #222529; --content-bg: transparent; --toast-bg: #ffb020; --toast-ink: #1c1300;
+}
+.dm.t-console button.key::before, .dm.t-console div.key.k-gauge::before { content: ""; position: absolute; top: 7%; left: 50%; transform: translateX(-50%); width: 22%; height: 3px; border-radius: 2px; background: #15171a; box-shadow: inset 0 1px 1px rgba(0,0,0,.6); }
+.dm.t-console .key.on::before { background: #3ddc84; box-shadow: 0 0 6px #3ddc84, 0 0 14px rgba(61,220,132,.5); }
+.dm.t-console .key.accent.on::before { background: #ff5a4f; box-shadow: 0 0 6px #ff5a4f, 0 0 14px rgba(255,90,79,.5); }
+.dm.t-console .k-now::before { display: none; }
+.dm.t-console .key .lbl { font-weight: 500; letter-spacing: .02em; color: #b8c0c8; }
+.dm.t-console .key > .i { width: min(30cqmin, 40px); height: min(30cqmin, 40px); }
+.dm.t-console .key .big { font-family: inherit; color: #ffb020; text-shadow: 0 0 12px rgba(255,176,32,.35); font-weight: 600; }
+.dm.t-console .k-clock .big, .dm.t-console .k-counter .big { color: #3ddc84; text-shadow: 0 0 12px rgba(61,220,132,.3); }
+.dm.t-console .k-slider { background: linear-gradient(180deg, #2a2e33, #222529); }
+.dm.t-console .track { box-shadow: inset 0 1px 3px rgba(0,0,0,.8); }
+.dm.t-console .track.v { width: 8px; }
+.dm.t-console .track.h { height: 8px; }
+.dm.t-console .fill { background: linear-gradient(90deg, #2c6e4a, #3ddc84); opacity: .9; }
+.dm.t-console .track.v .fill { background: linear-gradient(0deg, #2c6e4a, #3ddc84); }
+.dm.t-console .knob { display: block; position: absolute; border-radius: 4px; background: linear-gradient(180deg, #eef0f2, #b9bfc5 48%, #9aa1a8 52%, #d5d9dd);
+  box-shadow: 0 3px 6px rgba(0,0,0,.6), inset 0 1px 0 #fff; }
+.dm.t-console .track.v .knob { left: 50%; width: 38px; height: 20px; bottom: var(--v); transform: translate(-50%, 50%); }
+.dm.t-console .track.h .knob { top: 50%; width: 20px; height: 34px; left: var(--v); transform: translate(-50%, -50%); }
+.dm.t-console .gauge circle { stroke-linecap: butt; stroke-width: 7; }
+.dm.t-console .tab.cur, .dm.t-console .seg button.cur { color: #ffb020; }
+.dm.t-console .ib.cur { background: #ffb020; }
+
+/* =====================================================================================
+   3 PORCELAIN: bright, calm, glazed. White keys, colour-coded icon chips, cobalt actions.
+   ===================================================================================== */
+.dm.t-porcelain {
+  --font: 'Plus Jakarta Sans Variable', 'Segoe UI Variable', system-ui, sans-serif;
+  --bg: #eceff5; --bg-solid: #eceff5; --deck-bg: linear-gradient(180deg, #f2f4f8, #e7ebf2);
+  --ink: #0e1525; --muted: #667085; --line: #dde2ea; --hover: #e3e8f0;
+  --accent: #2f5bea; --accent-ink: #fff; --ok: #12b76a;
+  --seg-bg: #e1e6ee; --seg-cur: #fff; --seg-shadow: 0 1px 2px rgba(16,24,40,.12), 0 1px 1px rgba(16,24,40,.04);
+  --key-r: 22px; --gap: 12px;
+  --key-bg: linear-gradient(180deg, #ffffff, #fbfcfe);
+  --key-ink: #0e1525; --key-muted: #667085;
+  --key-shadow: 0 0 0 1px rgba(16,24,40,.05), 0 1px 2px rgba(16,24,40,.05), 0 8px 18px -8px rgba(16,24,40,.16);
+  --key-shadow-press: 0 0 0 1px rgba(16,24,40,.06), 0 1px 1px rgba(16,24,40,.05);
+  --track: #e8ecf3; --slider: #2f5bea; --gauge: #2f5bea; --warn: #f79009; --bad: #e5484d;
+  --surface: #fff; --sheet-bg: #fff; --row-bg: #f3f5f9; --row-cur: #eef2fe; --input-bg: #fff;
+  --rail-bg: transparent; --rail-cur: #fff; --rail-cur-ink: #0e1525; --title-bg: transparent;
+  --content-bg: #f7f8fb; --content-r: 14px 0 0 0; --panel-bg: #fff; --card-bg: #fff;
+  --card-shadow: 0 0 0 1px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.05);
+  --frame-shadow: 0 0 0 1px rgba(16,24,40,.06), 0 18px 40px -24px rgba(16,24,40,.35);
+  --chip: #eef2ff; --chip-ink: #4338ca;
+}
+.dm.t-porcelain .cat-media { --chip: #eef0ff; --chip-ink: #4f46e5; }
+.dm.t-porcelain .cat-system { --chip: #fff0ee; --chip-ink: #e5484d; }
+.dm.t-porcelain .cat-apps { --chip: #e8f4fe; --chip-ink: #0b74c9; }
+.dm.t-porcelain .cat-live { --chip: #e7f7ef; --chip-ink: #0f9a63; }
+.dm.t-porcelain .cat-stream { --chip: #f3edff; --chip-ink: #7c3aed; }
+.dm.t-porcelain .key > .i { box-sizing: content-box; width: min(25cqmin, 32px); height: min(25cqmin, 32px); padding: min(9cqmin, 12px); border-radius: 32%; background: var(--chip); color: var(--chip-ink); }
+.dm.t-porcelain .key.on { --key-bg: #0e1525; --key-ink: #fff; --key-muted: #98a2b3; --track: #2b3446; --chip: rgba(255,255,255,.12); --chip-ink: #fff; }
+.dm.t-porcelain .key.accent.on { --key-bg: linear-gradient(180deg, #ff5b5f, #e5484d); --chip: rgba(255,255,255,.2); }
+.dm.t-porcelain .k-gauge, .dm.t-porcelain .k-slider { --gauge: var(--chip-ink); --slider: var(--chip-ink); }
+.dm.t-porcelain .tab.cur { color: var(--ink); }
+.dm.t-porcelain .phone .bar { height: 50px; }
+
+/* =====================================================================================
+   4 BENTO: colour blocks by job. Media violet, system coral, apps sky, live sun, stream mint.
+   ===================================================================================== */
+.dm.t-bento {
+  --font: 'Bricolage Grotesque Variable', 'Segoe UI Variable', system-ui, sans-serif;
+  --bg: #17122a; --bg-solid: #17122a; --deck-bg: #17122a;
+  --ink: #f6f3ff; --muted: #a49bc4; --line: #322a4f; --hover: #261f40;
+  --accent: #b9a6ff; --accent-ink: #17122a; --ok: #2dd4a7; --warn: #ffc53d; --bad: #ff6e5a;
+  --seg-bg: #231c3b; --seg-cur: #3a3160;
+  --key-r: 24px; --gap: 8px;
+  --key-shadow: none; --key-press: scale(.95);
+  --track: rgba(23,18,42,.22); --gauge: #17122a; --slider: #17122a;
+  --surface: #211a38; --sheet-bg: #211a38; --row-bg: #2b2348; --row-cur: #342a59; --input-bg: #17122a;
+  --rail-bg: transparent; --rail-cur: #f6f3ff; --rail-cur-ink: #17122a; --rail-hover: #241d3e;
+  --content-bg: #1f1834; --content-r: 22px 0 0 0; --panel-bg: #261f40; --card-bg: #2a2246; --card-shadow: none; --card-r: 22px;
+  --toast-bg: #f6f3ff; --toast-ink: #17122a; --frame-shadow: none;
+}
+.dm.t-bento .cat-media { --key-bg: #7c5cff; --key-ink: #fff; --key-muted: rgba(255,255,255,.75); --track: rgba(255,255,255,.25); --slider: #fff; --gauge: #fff; }
+.dm.t-bento .cat-system { --key-bg: #ff6e5a; --key-ink: #2a0d08; --key-muted: rgba(42,13,8,.65); }
+.dm.t-bento .cat-apps { --key-bg: #38bdf8; --key-ink: #04263a; --key-muted: rgba(4,38,58,.65); }
+.dm.t-bento .cat-live { --key-bg: #ffc53d; --key-ink: #2c1d00; --key-muted: rgba(44,29,0,.62); --gauge: #2c1d00; }
+.dm.t-bento .cat-stream { --key-bg: #2dd4a7; --key-ink: #032b20; --key-muted: rgba(3,43,32,.62); }
+.dm.t-bento button.key:not(.k-now) { align-items: flex-start; justify-content: space-between; padding: 10% 11%; text-align: left; }
+.dm.t-bento button.key:not(.k-now) .lbl { font-size: clamp(11px, 15cqmin, 19px); font-weight: 700; letter-spacing: -.01em; max-width: 100%; }
+.dm.t-bento .key > .i { width: min(36cqmin, 46px); height: min(36cqmin, 46px); }
+.dm.t-bento .key.on { --key-bg: #f6f3ff; --key-ink: #17122a; --key-muted: #6b6290; box-shadow: inset 0 0 0 3px #17122a, 0 0 0 2px #f6f3ff; }
+.dm.t-bento .key.wide .lbl { font-size: clamp(12px, 20cqmin, 26px); }
+.dm.t-bento .k-timer .big, .dm.t-bento .k-counter .big { font-size: clamp(18px, 34cqmin, 52px); }
+.dm.t-bento .k-gauge, .dm.t-bento .k-clock { padding: 0; }
+.dm.t-bento .ib.cur { background: #f6f3ff; color: #17122a; }
+
+/* =====================================================================================
+   5 MIDNIGHT GLASS: for an always-on screen. Frosted tiles over a slow aurora, light only where it matters.
+   ===================================================================================== */
+.dm.t-glass {
+  --font: 'Geist Variable', 'Segoe UI Variable', system-ui, sans-serif;
+  --bg: radial-gradient(60% 70% at 12% 8%, rgba(34,211,238,.28), transparent 60%), radial-gradient(55% 65% at 92% 90%, rgba(232,121,249,.24), transparent 60%),
+    radial-gradient(70% 80% at 60% 30%, rgba(99,102,241,.22), transparent 70%), #060918;
+  --bg-solid: #060918; --deck-bg: var(--bg);
+  --ink: #eef2ff; --muted: #8f97b5; --line: rgba(255,255,255,.1); --hover: rgba(255,255,255,.07);
+  --accent: #7dd3fc; --accent-ink: #061021; --ok: #5eead4; --warn: #fbbf24; --bad: #fb7185;
+  --seg-bg: rgba(255,255,255,.06); --seg-cur: rgba(255,255,255,.14);
+  --key-r: 20px; --gap: 10px;
+  --key-bg: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+  --key-ink: #eef2ff; --key-muted: #a3abc8;
+  --key-border: 1px solid rgba(255,255,255,.11);
+  --key-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 30px -12px rgba(0,0,0,.6);
+  --track: rgba(255,255,255,.1); --slider: linear-gradient(90deg, #22d3ee, #a78bfa); --gauge: url(#g);
+  --surface: rgba(18,22,44,.86); --sheet-bg: rgba(16,20,40,.82); --row-bg: rgba(255,255,255,.06); --row-cur: rgba(125,211,252,.1); --input-bg: rgba(0,0,0,.25);
+  --rail-bg: rgba(20,24,48,.72); --rail-cur: rgba(255,255,255,.14); --rail-cur-ink: #fff;
+  --card-bg: rgba(255,255,255,.05); --card-shadow: inset 0 0 0 1px rgba(255,255,255,.09); --panel-bg: rgba(10,14,32,.55);
+  --toast-bg: rgba(238,242,255,.95); --toast-ink: #060918; --frame-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.dm.t-glass .key { backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); }
+.dm.t-glass .key.on { --key-bg: linear-gradient(135deg, #67e8f9, #a78bfa); --key-ink: #061021; --key-muted: rgba(6,16,33,.7); --track: rgba(6,16,33,.2);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.3), 0 10px 40px -10px rgba(125,211,252,.7); }
+.dm.t-glass .key.accent.on { --key-bg: linear-gradient(135deg, #fb7185, #f472b6); box-shadow: 0 0 0 1px rgba(255,255,255,.3), 0 10px 40px -10px rgba(251,113,133,.7); }
+.dm.t-glass .key > .i { width: min(30cqmin, 42px); height: min(30cqmin, 42px); }
+.dm.t-glass .g-fill { stroke: #7dd3fc; } .dm.t-glass .gauge.warn .g-fill { stroke: #fbbf24; }
+.dm.t-glass .sheet, .dm.t-glass .rail, .dm.t-glass .panel { backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4); }
+.dm.t-glass .rail { box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 20px 40px -16px rgba(0,0,0,.7); }
+.dm.t-glass .win { background: var(--bg); }
+.dm.t-glass .phone .bar { margin: 8px 10px 0; height: 44px; border-radius: 16px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+.dm.t-glass .btn { background: linear-gradient(135deg, #67e8f9, #a78bfa); }
+.dm.t-glass .btn.ghost { background: var(--row-bg); }
+.dm.t-glass .dot.cur { background: linear-gradient(90deg, #67e8f9, #a78bfa); }

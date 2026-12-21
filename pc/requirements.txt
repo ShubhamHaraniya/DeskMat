@@ -1,0 +1,24 @@
+aiohttp>=3.9,<4
+cryptography>=42
+qrcode[pil]>=7.4
+Pillow>=10
+pystray>=0.19
+comtypes>=1.4 ; sys_platform == "win32"
+psutil>=5.9
+nvidia-ml-py>=12 ; sys_platform != "darwin"
+# "Now playing" tiles: Windows' media sessions
+winrt-runtime>=2 ; sys_platform == "win32"
+winrt-Windows.Media.Control>=2 ; sys_platform == "win32"
+winrt-Windows.Foundation>=2 ; sys_platform == "win32"
+winrt-Windows.Storage.Streams>=2 ; sys_platform == "win32"
+# The assistant's island (the Ctrl+Space overlay window: native Qt, with the web one as a fallback), voice and
+# screen reading
+PySide6-Essentials>=6.7 ; sys_platform == "win32"
+pywebview>=6.1 ; sys_platform == "win32"
+faster-whisper>=1.1 ; sys_platform == "win32"
+sounddevice>=0.5 ; sys_platform == "win32"
+winrt-Windows.Media.Ocr>=2 ; sys_platform == "win32"
+winrt-Windows.Graphics.Imaging>=2 ; sys_platform == "win32"
+winrt-Windows.Globalization>=2 ; sys_platform == "win32"
+# Switching windows and tabs, clicking and typing in apps for you (Windows UI Automation)
+uiautomation>=2.0.20 ; sys_platform == "win32"

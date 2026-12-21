@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<!-- DeskMat: the voice island with its four coloured bars, over a rainbow mat line, on black. -->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C1C25"/><stop offset="1" stop-color="#040406"/></linearGradient>
+<linearGradient id="pill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23232D"/><stop offset="1" stop-color="#000"/></linearGradient>
+<linearGradient id="mat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A84FF"/><stop offset="0.35" stop-color="#30D158"/><stop offset="0.68" stop-color="#FF453A"/><stop offset="1" stop-color="#FFD60A"/></linearGradient>
+<filter id="b14" x="-100%" y="-50%" width="300%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="b40" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="40"/></filter>
+</defs>
+<rect width="1024" height="1024" rx="228" fill="url(#bg)"/>
+<rect x="232" y="700" width="560" height="44" rx="22" fill="url(#mat)" opacity="0.75" filter="url(#b40)"/>
+<rect x="192" y="392" width="640" height="240" rx="120" fill="url(#pill)"/>
+<rect x="194" y="394" width="636" height="236" rx="118" fill="none" stroke="#fff" stroke-opacity="0.16" stroke-width="4"/>
+<rect x="358" y="456.0" width="50" height="112" rx="25" fill="#0A84FF" opacity="0.8" filter="url(#b14)"/><rect x="444" y="414.0" width="50" height="196" rx="25" fill="#30D158" opacity="0.8" filter="url(#b14)"/><rect x="530" y="431.0" width="50" height="162" rx="25" fill="#FF453A" opacity="0.8" filter="url(#b14)"/><rect x="616" y="466.0" width="50" height="92" rx="25" fill="#FFD60A" opacity="0.8" filter="url(#b14)"/><rect x="358" y="456.0" width="50" height="112" rx="25" fill="#0A84FF"/><rect x="444" y="414.0" width="50" height="196" rx="25" fill="#30D158"/><rect x="530" y="431.0" width="50" height="162" rx="25" fill="#FF453A"/><rect x="616" y="466.0" width="50" height="92" rx="25" fill="#FFD60A"/>
+<rect x="252" y="712" width="520" height="26" rx="13" fill="url(#mat)"/>
+</svg>

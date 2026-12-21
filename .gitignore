@@ -1,0 +1,84 @@
+# DeskMat: only source, docs and the assets the apps are built from go to GitHub.
+# Builds, environments, caches, local backups, logs and keys stay on your PC.
+
+# ---- Python (pc/) ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+pc/tools/sim_phone.json
+pc/packaging/build/
+pc/build/
+pc/dist/
+
+# ---- Android (android/) ---------------------------------------------------------
+android/.gradle/
+android/.kotlin/
+android/.idea/
+android/build/
+android/app/build/
+android/app/release/
+android/captures/
+android/local.properties
+android/keystore.properties
+.cxx/
+*.iml
+*.hprof
+*.apk
+*.aab
+
+# ---- Builds and releases --------------------------------------------------------
+dist/
+*.exe
+*.msi
+*.zip
+
+# ---- Keys and secrets (never commit these) --------------------------------------
+*.jks
+*.keystore
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+update_channel.json
+
+# ---- Local backups, logs and scratch --------------------------------------------
+_backup/
+*.log
+*.tmp
+*.bak
+*.tgz
+*.tar.gz
+_to_delete/
+
+# ---- AI models (downloaded at run time, gigabytes) ------------------------------
+*.gguf
+*.safetensors
+*.onnx
+!pc/deskmat/**/*.onnx
+
+# ---- Node (tests of the window) -------------------------------------------------
+node_modules/
+
+# ---- Editors and OS -------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Files the Claude app saves here when it sends you something
+Claude outputs/
+
+# Development notes, kept on this PC only
+CHANGELOG.md

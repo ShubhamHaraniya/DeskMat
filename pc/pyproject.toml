@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deskmat-pro"
+dynamic = ["version", "dependencies"]
+description = "DeskMat PC companion: turns an Android phone into a control deck"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+deskmat = "deskmat.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["deskmat*"]
+
+[tool.setuptools.package-data]
+"deskmat.companion" = ["web/*"]
+"deskmat.plugins" = ["bundled/*.py"]
+"deskmat.assistant" = ["apps.json"]
+deskmat = ["update_channel.json"]
+
+[tool.setuptools.dynamic]
+version = { attr = "deskmat.__version__" }
+dependencies = { file = ["requirements.txt"] }
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 125
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+ignore = ["E731", "B008", "B904", "B023", "B027", "E402", "I001"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+"tools/eval_assistant.py" = ["E501"]   # the cases read better on one line
+"deskmat/assistant/*" = ["E501"]   # regex rules and prompts read better on one line
+"deskmat/island/*" = ["E501"]
+"deskmat/voice/*" = ["E501"]
+"deskmat/platform/windows/screen.py" = ["E501"]

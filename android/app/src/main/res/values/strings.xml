@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeskMat</string>
+    <string name="widget_label">DeskMat button</string>
+    <string name="widget_description">Presses one deck button on your PC without opening the app.</string>
+    <string name="qs_label">DeskMat</string>
+</resources>
